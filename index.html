@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroBrain | Autonomous Football Predictor</title>
+    <meta name="description" content="A self-contained AI engine that predicts football outcomes using pure probabilistic reasoning.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <main class="container">
+        <header>
+            <div class="logo">
+                <span class="pulse-icon"></span>
+                <h1>NEURO<span>BRAIN</span></h1>
+            </div>
+            <p class="subtitle">Autonomous Football Simulation & Probabilistic Reasoning</p>
+        </header>
+
+        <section class="prediction-card glass">
+            <div class="input-grid">
+                <div class="input-group">
+                    <label for="teamA">Team Alpha</label>
+                    <input type="text" id="teamA" placeholder="Enter Team Name" autocomplete="off">
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="input-group">
+                    <label for="teamB">Team Beta</label>
+                    <input type="text" id="teamB" placeholder="Enter Team Name" autocomplete="off">
+                </div>
+            </div>
+            
+            <button id="predictBtn" class="primary-btn">
+                <span class="btn-text">INITIALIZE REASONING</span>
+                <span class="btn-glow"></span>
+            </button>
+        </section>
+
+        <section id="reasoningSection" class="hidden">
+            <div class="neural-viz">
+                <canvas id="neuralCanvas"></canvas>
+                <div class="status-overlay">
+                    <p id="processStatus">Awaiting Neural Seed...</p>
+                    <div class="progress-bar-container">
+                        <div id="progressBar" class="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="thought-logs" id="thoughtLogs">
+                <!-- Logs will appear here -->
+            </div>
+        </section>
+
+        <section id="resultsSection" class="hidden">
+            <div class="prediction-result glass">
+                <h2 id="winnerName">WINNER: ---</h2>
+                <div class="confidence-meter">
+                    <span id="confidenceVal">0%</span>
+                    <label>Confidence Level</label>
+                </div>
+                
+                <div class="probability-split">
+                    <div class="prob-item">
+                        <div class="prob-bar-container"><div id="barA" class="prob-bar team-a"></div></div>
+                        <span id="labelA">Team A: 33%</span>
+                    </div>
+                    <div class="prob-item">
+                        <div class="prob-bar-container"><div id="barDraw" class="prob-bar draw"></div></div>
+                        <span id="labelDraw">Draw: 33%</span>
+                    </div>
+                    <div class="prob-item">
+                        <div class="prob-bar-container"><div id="barB" class="prob-bar team-b"></div></div>
+                        <span id="labelB">Team B: 33%</span>
+                    </div>
+                </div>
+
+                <div class="virtual-stats">
+                    <h3>Internal Embeddings</h3>
+                    <div id="statGrids" class="stat-grids">
+                        <!-- Stats will appear here -->
+                    </div>
+                </div>
+            </div>
+            
+            <button id="resetBtn" class="secondary-btn">NEW SIMULATION</button>
+        </section>
+    </main>
+
+    <script src="neuro-engine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
